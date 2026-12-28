@@ -1,0 +1,17 @@
+{
+  "worktree": {
+    "setup": [
+      "uv venv && uv pip install -e . pytest"
+    ]
+  },
+  "scripts": {
+    "test": {
+      "type": "script",
+      "command": ".venv/bin/pytest"
+    },
+    "compare-examples": {
+      "type": "script",
+      "command": "cd src/wireviz && ../../.venv/bin/python build_examples.py compare"
+    }
+  }
+}

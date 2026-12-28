@@ -6,7 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 WireViz is a Python CLI tool that turns YAML descriptions of cables, wiring harnesses, and connector pinouts into rendered diagrams (SVG/PNG/HTML/GraphViz) and an auto-generated Bill of Materials (TSV). Input is a single YAML file with `connectors`, `cables`, and `connections` sections; output is rendered by piping a generated GraphViz `.gv` file through `dot`.
 
-This repo is the **upstream Python CLI**. A separate GUI front-end is being built in a sibling repo (`wireviz-gui`, not yet present in this working tree) that will eventually wrap or reuse this codebase. **All core parsing, harness-modeling, and rendering work happens here first.** Treat this repo as the engine; the GUI consumes its outputs (and likely its `wireviz.parse()` Python API). Avoid CLI-only assumptions in core modules — anything outside `wv_cli.py` should remain library-callable so the GUI can drive it programmatically.
+This repo is the **Python CLI and library engine**. (`wireviz-gui` was retired and archived
+2026-12-05; keep the `untrusted=True` safety contract intact for any library caller.) **All core
+parsing, harness-modeling, and rendering work happens here.** Avoid CLI-only assumptions in core
+modules — anything outside `wv_cli.py` must remain library-callable via `wireviz.parse()`.
 
 ## Commands
 
@@ -134,7 +137,7 @@ The pipeline is **YAML → Harness object graph → GraphViz `.gv` → rendered 
 
 ## Contribution conventions
 
-- Base branch for PRs is `dev`, not `master` (`master` only receives release merges).
+- Base branch for PRs in this fork (`ClassicMiniDIY/WireViz`) is `master` (upstream `wireviz/WireViz` used `dev`).
 - Format with `isort` then `black` before committing.
 - Docstrings follow Google style.
 - If a change touches YAML syntax, update `docs/syntax.md` in the same PR.
